@@ -1,0 +1,21 @@
+# Entorno virtual
+venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+
+# Base de datos local
+*.sqlite3
+
+# Configuración privada
+.env
+
+# Archivos de pruebas
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor
+.vscode/
+.idea/

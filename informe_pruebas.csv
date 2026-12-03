@@ -1,0 +1,49 @@
+﻿Archivo de pruebas;Prueba;Resultado;Segundos
+app_agenda/tests/PruebasAgenda;test_conservar_historial_de_reservas;PASÓ;0.748
+app_agenda/tests/PruebasAgenda;test_crear_franja_agenda;PASÓ;0.441
+app_agenda/tests/PruebasAgenda;test_crear_reserva;PASÓ;0.439
+app_agenda/tests/PruebasAgenda;test_impedir_reservas_duplicadas;PASÓ;0.466
+app_agenda/tests/PruebasAgenda;test_reservar_despues_de_cancelar;PASÓ;0.444
+app_dedicatorias/test_funcionalidad;test_rechazar_dedicatoria_sin_contenido;PASÓ;0.569
+app_dedicatorias/test_funcionalidad;test_rechazar_dedicatoria_sin_franja;PASÓ;0.463
+app_dedicatorias/test_funcionalidad;test_rechazar_franja_con_fecha_pasada;PASÓ;0.447
+app_dedicatorias/test_funcionalidad;test_rechazar_franja_no_disponible;PASÓ;0.474
+app_dedicatorias/test_funcionalidad;test_registrar_dedicatoria_y_ocupar_franja;PASÓ;0.444
+app_dedicatorias/test_funcionalidad;test_cancelar_dedicatoria_y_liberar_franja;PASÓ;0.442
+app_dedicatorias/test_funcionalidad;test_impedir_dos_reservas_en_la_misma_franja;PASÓ;0.443
+app_dedicatorias/test_funcionalidad;test_listar_solo_poemas_publicados;PASÓ;0.46
+app_dedicatorias/test_funcionalidad;test_impedir_listado_sin_sesion;PASÓ;0.003
+app_dedicatorias/test_funcionalidad;test_impedir_cancelar_dedicatoria_de_otro_usuario;PASÓ;0.878
+app_dedicatorias/test_funcionalidad;test_listar_solo_dedicatorias_propias;PASÓ;0.898
+app_dedicatorias/tests/PruebasDedicatorias;test_conservar_dedicatoria_cancelada;PASÓ;0.438
+app_dedicatorias/tests/PruebasDedicatorias;test_crear_dedicatoria;PASÓ;0.442
+app_dedicatorias/tests/PruebasDedicatorias;test_dedicatoria_asociada_al_usuario;PASÓ;0.436
+app_dedicatorias/tests/PruebasDedicatorias;test_estado_inicial_dedicatoria;PASÓ;0.443
+app_poemas/test_regresion;test_regresion_carga_listado_poemas;PASÓ;0.449
+app_poemas/tests/PruebasPropiasMiTesoro;test_poema_asociado_a_su_categoria;PASÓ;0.442
+app_poemas/tests/PruebasPropiasMiTesoro;test_proteger_categoria_con_poemas;PASÓ;0.49
+app_poemas/tests/PruebasPropiasMiTesoro;test_registrar_poema_favorito;PASÓ;0.462
+app_usuarios/tests/PruebasUsuarios;test_acceso_panel_administrador;PASÓ;0.892
+app_usuarios/tests/PruebasUsuarios;test_acceso_panel_cliente;PASÓ;0.886
+app_usuarios/tests/PruebasUsuarios;test_asignar_grupo_cliente;PASÓ;1.315
+app_usuarios/tests/PruebasUsuarios;test_cerrar_sesion;PASÓ;0.891
+app_usuarios/tests/PruebasUsuarios;test_impedir_acceso_cliente_a_panel_administrador;PASÓ;0.886
+app_usuarios/tests/PruebasUsuarios;test_impedir_acceso_sin_sesion;PASÓ;0.876
+app_usuarios/tests/PruebasUsuarios;test_impedir_usuario_duplicado;PASÓ;0.882
+app_usuarios/tests/PruebasUsuarios;test_iniciar_sesion_correctamente;PASÓ;1.309
+app_usuarios/tests/PruebasUsuarios;test_rechazar_credenciales_incorrectas;PASÓ;1.31
+app_usuarios/tests/PruebasUsuarios;test_registrar_usuario;PASÓ;1.319
+test_unitarias;test_nombre_categoria[Amor];PASÓ;0.002
+test_unitarias;test_nombre_categoria[Amistad];PASÓ;0.002
+test_unitarias;test_nombre_categoria[Reflexi\xf3n];PASÓ;0.002
+test_unitarias;test_titulo_poema[Un nuevo comienzo];PASÓ;0.001
+test_unitarias;test_titulo_poema[Para ti];PASÓ;0.002
+test_unitarias;test_titulo_poema[Siempre juntos];PASÓ;0.002
+test_unitarias;test_representacion_franja[hora_inicio0];PASÓ;0.002
+test_unitarias;test_representacion_franja[hora_inicio1];PASÓ;0.002
+test_unitarias;test_representacion_franja[hora_inicio2];PASÓ;0.001
+test_unitarias;test_representacion_reserva;PASÓ;0.002
+test_unitarias;test_representacion_dedicatoria;PASÓ;0.002
+test_unitarias;test_representacion_favorito;PASÓ;0.002
+test_unitarias;test_estado_inicial_poema;PASÓ;0.001
+test_unitarias;test_valores_iniciales_franja;PASÓ;0.002

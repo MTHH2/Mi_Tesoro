@@ -1,19 +1,130 @@
-{% extends 'base.html' %}
 
-{% block titulo %}Inicio | Mi Tesoro{% endblock %}
+{% extends 'usuarios/base.html' %}
+
+{% block titulo %}Mi Tesoro | Nuestro espacio{% endblock %}
 
 {% block contenido %}
 
-<div class="tarjeta">
+<section class="portada">
 
-    <h1>Mi Tesoro</h1>
+    <div class="portada-contenido">
 
-    <h2>Bienvenido, {{ request.user.username }}</h2>
+        <span class="texto-superior">UN LUGAR ENTRE DOS ALMAS</span>
 
-    <p>Este es tu espacio personal.</p>
+        <h1>
+            Mi
+            <span>Tesoro.</span>
+        </h1>
 
-    <a class="boton" href="{% url 'usuarios:cerrar_sesion' %}">Cerrar sesión</a>
+        <p class="portada-descripcion">
+            Un pequeño universo para conservar palabras,
+            recuerdos y momentos que merecen permanecer.
+        </p>
 
-</div>
+        <div class="portada-firma">
+            UN ESPACIO PARA RECORDAR
+        </div>
+
+    </div>
+
+</section>
+
+<section class="seccion">
+
+    <div class="encabezado-seccion">
+
+        <div>
+            <span class="texto-superior">NUESTRO UNIVERSO</span>
+            <h2>Explorar este espacio</h2>
+        </div>
+
+        <span class="texto-dorado">M & K</span>
+
+    </div>
+
+    <div class="rejilla-tarjetas">
+
+        <a href="{% url 'poemas:listado' %}" class="tarjeta tarjeta-destacada">
+
+            <span class="tarjeta-numero">01 / PALABRAS</span>
+
+            <span class="tarjeta-icono">❧</span>
+
+            <h3>Biblioteca de poemas</h3>
+
+            <p>
+                Descubrir palabras, leer poemas y conservar
+                aquellos que tienen un significado especial.
+            </p>
+
+            <span class="enlace">Explorar poemas →</span>
+
+        </a>
+
+        <a href="{% url 'dedicatorias:listado' %}" class="tarjeta">
+
+            <span class="tarjeta-numero">02 / DETALLES</span>
+
+            <span class="tarjeta-icono">✧</span>
+
+            <h3>Dedicatorias</h3>
+
+            <p>
+                Crear dedicatorias y reservar un momento
+                para expresar aquello que sentimos.
+            </p>
+
+            <span class="enlace">Ver dedicatorias →</span>
+
+        </a>
+
+        <a href="{% url 'agenda:listado' %}" class="tarjeta">
+
+            <span class="tarjeta-numero">03 / MOMENTOS</span>
+
+            <span class="tarjeta-icono">☾</span>
+
+            <h3>Nuestra agenda</h3>
+
+            <p>
+                Consultar las fechas y los horarios
+                disponibles para organizar nuestros momentos.
+            </p>
+
+            <span class="enlace">Abrir agenda →</span>
+
+        </a>
+
+        <div class="tarjeta">
+
+            <span class="tarjeta-numero">04 / RECUERDOS</span>
+
+            <span class="tarjeta-icono">❀</span>
+
+            <h3>Un espacio para conservar</h3>
+
+            <p>
+                Cada palabra y cada detalle forman parte
+                de una historia que merece ser recordada.
+            </p>
+
+            <span class="texto-dorado">M & K</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="panel-reflexion">
+
+    <p>
+        Hay cosas que no necesitan ser extraordinarias
+        para convertirse en recuerdos inolvidables.
+    </p>
+
+    <span>CON CARIÑO · M & K</span>
+
+</section>
 
 {% endblock %}

@@ -1,18 +1,142 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% block titulo %}Mi Tesoro{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=EB+Garamond:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
 </head>
+
 <body>
 
-    <main class="contenedor">
-        {% block contenido %}
-        {% endblock %}
-    </main>
+    <div class="fondo-decorativo"></div>
+
+    <div class="diseno-principal">
+
+        <aside class="barra-lateral">
+
+            <a href="{% url 'usuarios:inicio' %}" class="emblema">
+                <span class="emblema-letra">M</span>
+                <span class="emblema-separador"></span>
+                <span class="emblema-letra">K</span>
+            </a>
+
+            <p class="subtitulo-emblema">MI TESORO</p>
+
+            <div class="linea-lateral"></div>
+
+            {% if request.user.is_authenticated %}
+
+                <nav class="navegacion">
+
+                    <span class="titulo-navegacion">TU ESPACIO</span>
+
+                    <a href="{% url 'usuarios:inicio' %}" class="enlace-navegacion">
+                        <span class="icono-navegacion">01</span>
+                        Inicio
+                    </a>
+
+                    <a href="{% url 'poemas:listado' %}" class="enlace-navegacion">
+                        <span class="icono-navegacion">02</span>
+                        Poemas
+                    </a>
+
+                    <a href="{% url 'dedicatorias:listado' %}" class="enlace-navegacion">
+                        <span class="icono-navegacion">03</span>
+                        Dedicatorias
+                    </a>
+
+                    <a href="{% url 'agenda:listado' %}" class="enlace-navegacion">
+                        <span class="icono-navegacion">04</span>
+                        Agenda
+                    </a>
+
+                    {% for grupo in request.user.groups.all %}
+                        {% if grupo.name == 'Administrador' %}
+                            <a href="{% url 'usuarios:panel_administrador' %}" class="enlace-navegacion">
+                                <span class="icono-navegacion">05</span>
+                                Administración
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+
+                </nav>
+
+            {% endif %}
+
+            <div class="lateral-inferior">
+
+                <div class="linea-lateral"></div>
+
+                <p class="frase-lateral">
+                    Hay recuerdos que el tiempo no consigue borrar.
+                </p>
+
+                {% if request.user.is_authenticated %}
+                    <a href="{% url 'usuarios:cerrar_sesion' %}" class="enlace-cerrar">
+                        Cerrar sesión
+                    </a>
+                {% else %}
+                    <a href="{% url 'usuarios:login' %}" class="enlace-cerrar">
+                        Iniciar sesión
+                    </a>
+                {% endif %}
+
+                <span class="firma-lateral">M & K</span>
+
+            </div>
+
+        </aside>
+
+        <main class="contenido-principal">
+
+            <header class="encabezado">
+
+                <span class="encabezado-marca">UN LUGAR ENTRE DOS ALMAS</span>
+
+                {% if request.user.is_authenticated %}
+                    <span class="usuario-actual">
+                        {{ request.user.username }}
+                    </span>
+                {% else %}
+                    <span class="usuario-actual">UN ESPACIO PRIVADO</span>
+                {% endif %}
+
+            </header>
+
+            {% if messages %}
+                <div class="mensajes-sistema">
+                    {% for mensaje in messages %}
+                        <div class="mensaje">
+                            {{ mensaje }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <section class="contenido-pagina">
+                {% block contenido %}
+                {% endblock %}
+            </section>
+
+            <footer class="pie-pagina">
+                <span>MI TESORO</span>
+                <span class="pie-separador">✦</span>
+                <span>M & K</span>
+            </footer>
+
+        </main>
+
+    </div>
 
 </body>
 </html>

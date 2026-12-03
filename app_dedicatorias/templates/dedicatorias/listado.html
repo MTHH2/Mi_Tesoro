@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Mis dedicatorias{% endblock %}
+
+{% block contenido %}
+<div class="tarjeta">
+    <h1>Mis dedicatorias</h1>
+
+    <a href="{% url 'dedicatorias:registrar' %}" class="boton">
+        Crear dedicatoria
+    </a>
+
+    {% for dedicatoria in dedicatorias %}
+        <div class="tarjeta">
+            <p>{{ dedicatoria.contenido }}</p>
+            <p>Fecha: {{ dedicatoria.franja.fecha }}</p>
+            <p>Hora: {{ dedicatoria.franja.hora_inicio }}</p>
+            <p>Estado: {{ dedicatoria.get_estado_display }}</p>
+
+            {% if dedicatoria.estado != 'cancelada' and dedicatoria.estado != 'entregada' %}
+                <form method="POST" action="{% url 'dedicatorias:cancelar' dedicatoria.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Cancelar reserva</button>
+                </form>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>Aún no tienes dedicatorias registradas.</p>
+    {% endfor %}
+
+    <a href="{% url 'usuarios:inicio' %}">Volver al inicio</a>
+</div>
+{% endblock %}

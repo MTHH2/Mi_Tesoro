@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Administrador | Mi Tesoro{% endblock %}
+
+{% block contenido %}
+
+<div class="tarjeta">
+
+    <h1>Panel de Administrador</h1>
+
+    <h2>Bienvenido, {{ request.user.username }}</h2>
+
+    <p>Administrar las funciones de Mi Tesoro.</p>
+
+    <a class="boton" href="{% url 'usuarios:cerrar_sesion' %}">Cerrar sesión</a>
+
+</div>
+
+{% endblock %}

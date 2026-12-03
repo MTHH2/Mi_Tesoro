@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Agenda | Mi Tesoro{% endblock %}
+
+{% block contenido %}
+
+<div class="tarjeta">
+
+    <h1>Agenda disponible</h1>
+    <p>Consultar las fechas y los horarios disponibles.</p>
+
+    {% for franja in franjas %}
+
+        <div class="tarjeta">
+
+            <h2>{{ franja.fecha }}</h2>
+
+            <p>Hora de inicio: {{ franja.hora_inicio }}</p>
+            <p>Hora de finalización: {{ franja.hora_fin }}</p>
+            <p>Cupos: {{ franja.cupo }}</p>
+
+            <a class="boton" href="{% url 'dedicatorias:registrar' %}">
+                Crear dedicatoria
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No hay horarios disponibles actualmente.</p>
+
+    {% endfor %}
+
+    <a class="boton" href="{% url 'usuarios:inicio' %}">Volver al inicio</a>
+
+</div>
+
+{% endblock %}

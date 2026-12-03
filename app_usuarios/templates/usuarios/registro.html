@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Registro | Mi Tesoro{% endblock %}
+
+{% block contenido %}
+
+<div class="tarjeta">
+
+    <h1>Crear cuenta</h1>
+    <p>Registrarse en Mi Tesoro.</p>
+
+    {% for mensaje in messages %}
+        <div class="mensaje">{{ mensaje }}</div>
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="username" placeholder="Nombre de usuario" required>
+        <input type="email" name="email" placeholder="Correo electrónico" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+
+        <button type="submit">Registrarse</button>
+    </form>
+
+    <a class="enlace" href="{% url 'usuarios:login' %}">Ya tengo una cuenta</a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Iniciar sesión | Mi Tesoro{% endblock %}
+
+{% block contenido %}
+
+<div class="tarjeta">
+
+    <h1>Bienvenido a Mi Tesoro</h1>
+    <p>Ingresar a tu cuenta.</p>
+
+    {% for mensaje in messages %}
+        <div class="mensaje">{{ mensaje }}</div>
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="username" placeholder="Nombre de usuario" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+
+        <button type="submit">Ingresar</button>
+    </form>
+
+    <a class="enlace" href="{% url 'usuarios:registro' %}">Crear cuenta</a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Poemas | Mi Tesoro{% endblock %}
+
+{% block contenido %}
+
+<div class="tarjeta">
+
+    <h1>Biblioteca de poemas</h1>
+    <p>Descubrir y guardar poemas favoritos.</p>
+
+    <h2>Categorías</h2>
+
+    {% for categoria in categorias %}
+        <a class="boton" href="{% url 'poemas:por_categoria' categoria.id %}">
+            {{ categoria.nombre }}
+        </a>
+    {% empty %}
+        <p>No hay categorías disponibles.</p>
+    {% endfor %}
+
+    {% if categoria_actual %}
+        <h2>{{ categoria_actual.nombre }}</h2>
+    {% endif %}
+
+    <h2>Poemas</h2>
+
+    {% for poema in poemas %}
+
+        <div class="tarjeta">
+            <h2>{{ poema.titulo }}</h2>
+            <p>{{ poema.contenido }}</p>
+            <p>Categoría: {{ poema.categoria.nombre }}</p>
+
+            <form method="POST" action="{% url 'poemas:cambiar_favorito' poema.id %}">
+                {% csrf_token %}
+
+                {% if poema.id in favoritos %}
+                    <button type="submit">Quitar de favoritos</button>
+                {% else %}
+                    <button type="submit">Agregar a favoritos</button>
+                {% endif %}
+            </form>
+        </div>
+
+    {% empty %}
+        <p>No hay poemas publicados.</p>
+    {% endfor %}
+
+    <a class="boton" href="{% url 'usuarios:inicio' %}">Volver al inicio</a>
+
+</div>
+
+{% endblock %}

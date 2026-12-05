@@ -50,20 +50,32 @@
                         Poemas
                     </a>
 
-                    <a href="{% url 'dedicatorias:listado' %}" class="enlace-navegacion">
+                    <a href="{% url 'cartas:listado' %}" class="enlace-navegacion">
                         <span class="icono-navegacion">03</span>
+                        Cartas
+                    </a>
+
+                    <a href="{% url 'dedicatorias:listado' %}" class="enlace-navegacion">
+                        <span class="icono-navegacion">04</span>
                         Dedicatorias
                     </a>
 
                     <a href="{% url 'agenda:listado' %}" class="enlace-navegacion">
-                        <span class="icono-navegacion">04</span>
+                        <span class="icono-navegacion">05</span>
                         Agenda
                     </a>
 
+                    {% if request.user.is_superuser %}
+                        <a href="{% url 'usuarios:panel_administrador' %}" class="enlace-navegacion">
+                            <span class="icono-navegacion">06</span>
+                            Administración
+                        </a>
+                    {% endif %}
+
                     {% for grupo in request.user.groups.all %}
-                        {% if grupo.name == 'Administrador' %}
+                        {% if grupo.name == 'Administrador' and not request.user.is_superuser %}
                             <a href="{% url 'usuarios:panel_administrador' %}" class="enlace-navegacion">
-                                <span class="icono-navegacion">05</span>
+                                <span class="icono-navegacion">06</span>
                                 Administración
                             </a>
                         {% endif %}

@@ -1,0 +1,44 @@
+{% load static %}
+
+<section class="seccion" id="colecciones">
+
+    <div class="encabezado-seccion">
+        <div>
+            <h2>Nuestras colecciones</h2>
+        </div>
+        <span class="texto-dorado">M & K</span>
+    </div>
+
+    <div class="rejilla-colecciones">
+
+        <a href="{% url 'poemas:listado' %}" class="coleccion" style="--imagen: url('{% static 'img/estatua.webp' %}')">
+            <span class="coleccion-texto">
+                <h3>Poemas</h3>
+                <span class="enlace-coleccion">Ver colección →</span>
+            </span>
+        </a>
+
+        <a href="{% url 'cartas:listado' %}" class="coleccion" style="--imagen: url('{% static 'img/carta.webp' %}')">
+            <span class="coleccion-texto">
+                <h3>Cartas</h3>
+                <span class="enlace-coleccion">Ver colección →</span>
+            </span>
+        </a>
+
+        <a href="{% url 'dedicatorias:listado' %}" class="coleccion" style="--imagen: url('{% static 'img/flor.webp' %}')">
+            <span class="coleccion-texto">
+                <h3>Dedicatorias</h3>
+                <span class="enlace-coleccion">Ver colección →</span>
+            </span>
+        </a>
+
+        <a href="{% url 'agenda:listado' %}" class="coleccion" style="--imagen: url('{% static 'img/piezas.webp' %}')">
+            <span class="coleccion-texto">
+                <h3>Agenda</h3>
+                <span class="enlace-coleccion">Ver colección →</span>
+            </span>
+        </a>
+
+    </div>
+
+</section>

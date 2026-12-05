@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'app_poemas',
     'app_dedicatorias',
     'app_agenda',
+    'app_cartas',
 ]
 
 
@@ -47,6 +48,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'app_usuarios.middleware.SinCachePrivadoMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]

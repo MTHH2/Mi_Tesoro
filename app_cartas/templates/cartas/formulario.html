@@ -1,0 +1,31 @@
+{% extends 'usuarios/base.html' %}
+
+{% block titulo %}{{ titulo_pagina }} | Mi Tesoro{% endblock %}
+
+{% block contenido %}
+
+<div class="tarjeta">
+
+    <h1>{{ titulo_pagina }}</h1>
+
+    <p>Formatos permitidos: JPG, PNG o WEBP. Tamaño máximo: 5 MB.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% for campo in formulario %}
+            <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+            {{ campo }}
+            {% for error in campo.errors %}
+                <div class="mensaje">{{ error }}</div>
+            {% endfor %}
+        {% endfor %}
+
+        <button type="submit">Guardar carta</button>
+    </form>
+
+    <a class="boton" href="{% url 'cartas:listado' %}">Volver a las cartas</a>
+
+</div>
+
+{% endblock %}

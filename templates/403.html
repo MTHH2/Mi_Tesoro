@@ -1,0 +1,25 @@
+{% extends 'usuarios/base.html' %}
+
+{% block titulo %}Acceso prohibido | Mi Tesoro{% endblock %}
+
+{% block contenido %}
+
+<div class="tarjeta error-pagina">
+
+    <span class="texto-superior">ERROR 403</span>
+
+    <h1>Acceso prohibido</h1>
+
+    <p>No tienes permiso para acceder a esta página.</p>
+
+    <p>Si crees que deberías poder entrar, comunícate con quien administra Mi Tesoro.</p>
+
+    {% if request.user.is_authenticated %}
+        <a class="boton" href="{% url 'usuarios:inicio' %}">Volver al inicio</a>
+    {% else %}
+        <a class="boton" href="{% url 'usuarios:login' %}">Ir a iniciar sesión</a>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -19,3 +19,5 @@ htmlcov/
 # Editor
 .vscode/
 .idea/
+# Archivos subidos por los usuarios
+media/

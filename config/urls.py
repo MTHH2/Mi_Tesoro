@@ -27,4 +27,5 @@ urlpatterns = [
     path('poemas/', include('app_poemas.urls')),
     path('dedicatorias/', include('app_dedicatorias.urls')),
     path('agenda/', include('app_agenda.urls')),
+    path('cartas/', include('app_cartas.urls')),
 ]

@@ -4,12 +4,31 @@
 {% block titulo %}Mis dedicatorias{% endblock %}
 
 {% block contenido %}
+<div class="banner-seccion banner-dedicatorias">
+    <span class="texto-superior">DEDICATORIAS</span>
+</div>
+
 <div class="tarjeta">
     <h1>Mis dedicatorias</h1>
 
     <a href="{% url 'dedicatorias:registrar' %}" class="boton">
         Crear dedicatoria
     </a>
+
+    <form method="GET" class="filtro-rango">
+        <div>
+            <label for="desde">Desde</label>
+            <input type="date" id="desde" name="desde" value="{{ desde }}">
+        </div>
+
+        <div>
+            <label for="hasta">Hasta</label>
+            <input type="date" id="hasta" name="hasta" value="{{ hasta }}">
+        </div>
+
+        <button type="submit">Filtrar</button>
+        <a class="boton" href="{% url 'dedicatorias:listado' %}">Quitar filtro</a>
+    </form>
 
     {% for dedicatoria in dedicatorias %}
         <div class="tarjeta">
@@ -26,7 +45,11 @@
             {% endif %}
         </div>
     {% empty %}
-        <p>Aún no tienes dedicatorias registradas.</p>
+        {% if desde or hasta %}
+            <p>No hay dedicatorias en ese rango de fechas.</p>
+        {% else %}
+            <p>Aún no tienes dedicatorias registradas.</p>
+        {% endif %}
     {% endfor %}
 
     <a href="{% url 'usuarios:inicio' %}">Volver al inicio</a>

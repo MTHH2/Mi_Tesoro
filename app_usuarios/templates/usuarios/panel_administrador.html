@@ -4,16 +4,38 @@
 
 {% block contenido %}
 
-<div class="tarjeta">
+<section class="hero">
 
-    <h1>Panel de Administrador</h1>
+    <div class="hero-contenido">
 
-    <h2>Bienvenido, {{ request.user.username }}</h2>
+        <h1>Panel de Administrador</h1>
 
-    <p>Administrar las funciones de Mi Tesoro.</p>
+        <h2>Bienvenido, {{ request.user.username }}</h2>
 
-    <a class="boton" href="{% url 'usuarios:cerrar_sesion' %}">Cerrar sesión</a>
+        <div class="separador-decorativo"></div>
 
-</div>
+        <p>Administrar las funciones de Mi Tesoro.</p>
+
+        <div class="grupo-botones">
+
+            <a class="boton" href="#colecciones">Explorar colecciones →</a>
+
+            {% if perms.app_cartas.add_carta %}
+                <a class="boton boton-dorado" href="{% url 'cartas:subir' %}">Subir carta</a>
+            {% endif %}
+
+            {% if request.user.is_staff %}
+                <a class="boton" href="{% url 'admin:index' %}">Administración de Django</a>
+            {% endif %}
+
+            <a class="boton" href="{% url 'usuarios:cerrar_sesion' %}">Cerrar sesión</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% include 'usuarios/_colecciones.html' %}
 
 {% endblock %}

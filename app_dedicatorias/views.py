@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.db import transaction, IntegrityError
 from django.utils import timezone
+from django.utils.dateparse import parse_date
 
 from .models import Dedicatoria
 from app_agenda.models import FranjaAgenda, Reserva
@@ -14,8 +15,35 @@ def listado(request):
         usuario=request.user
     ).order_by('-fecha_creacion')
 
+    # Obtener el rango de fechas del filtro
+    desde_texto = request.GET.get('desde', '')
+    hasta_texto = request.GET.get('hasta', '')
+    desde = parse_date(desde_texto) if desde_texto else None
+    hasta = parse_date(hasta_texto) if hasta_texto else None
+
+    # Validar que las fechas sean correctas
+    if (desde_texto and not desde) or (hasta_texto and not hasta):
+        messages.error(request, 'Las fechas del filtro no son válidas.')
+        desde = None
+        hasta = None
+
+    # Validar que el rango tenga sentido
+    elif desde and hasta and desde > hasta:
+        messages.error(request, 'La fecha inicial no puede ser mayor que la final.')
+        desde = None
+        hasta = None
+
+    # Filtrar por la fecha de la franja reservada
+    if desde:
+        dedicatorias = dedicatorias.filter(franja__fecha__gte=desde)
+
+    if hasta:
+        dedicatorias = dedicatorias.filter(franja__fecha__lte=hasta)
+
     return render(request, 'dedicatorias/listado.html', {
-        'dedicatorias': dedicatorias
+        'dedicatorias': dedicatorias,
+        'desde': desde.isoformat() if desde else '',
+        'hasta': hasta.isoformat() if hasta else ''
     })
 
 

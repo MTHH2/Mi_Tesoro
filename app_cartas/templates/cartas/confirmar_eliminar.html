@@ -1,0 +1,22 @@
+{% extends 'usuarios/base.html' %}
+
+{% block titulo %}Eliminar carta | Mi Tesoro{% endblock %}
+
+{% block contenido %}
+
+<div class="tarjeta">
+
+    <h1>Eliminar carta</h1>
+
+    <p>¿Seguro que quieres eliminar la carta "{{ carta.titulo }}"? Esta acción no se puede deshacer.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Sí, eliminar</button>
+    </form>
+
+    <a class="boton" href="{% url 'cartas:listado' %}">Cancelar</a>
+
+</div>
+
+{% endblock %}

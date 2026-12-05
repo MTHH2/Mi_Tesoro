@@ -4,6 +4,13 @@ from django.contrib.auth.models import User, Group
 from django.contrib import messages
 
 
+# Comprobar si el usuario es administrador o superusuario
+def es_administrador(usuario):
+    return usuario.is_superuser or usuario.groups.filter(
+        name='Administrador'
+    ).exists()
+
+
 # Mostrar el formulario de registro y registrar usuarios
 def registro(request):
 
@@ -78,7 +85,8 @@ def inicio(request):
         return redirect('usuarios:login')
 
     # Comprobar si pertenece al grupo Administrador
-    if request.user.groups.filter(name='Administrador').exists():
+    # También se acepta al superusuario
+    if es_administrador(request.user):
         return redirect('usuarios:panel_administrador')
 
     # Comprobar si pertenece al grupo Cliente
@@ -95,7 +103,7 @@ def panel_administrador(request):
     if not request.user.is_authenticated:
         return redirect('usuarios:login')
 
-    if not request.user.groups.filter(name='Administrador').exists():
+    if not es_administrador(request.user):
         return redirect('usuarios:inicio')
 
     return render(request, 'usuarios/panel_administrador.html')

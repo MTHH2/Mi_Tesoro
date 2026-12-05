@@ -1,0 +1,54 @@
+{% extends 'usuarios/base.html' %}
+{% load static %}
+
+{% block titulo %}Cartas | Mi Tesoro{% endblock %}
+
+{% block contenido %}
+
+<div class="banner-seccion banner-cartas">
+    <span class="texto-superior">CARTAS</span>
+    <h1>Cartas</h1>
+    <p>Mensajes guardados como imágenes.</p>
+</div>
+
+<div class="tarjeta">
+
+    {% if perms.app_cartas.add_carta %}
+        <a class="boton boton-dorado" href="{% url 'cartas:subir' %}">Subir carta</a>
+    {% endif %}
+
+    <div class="lista-elementos">
+        {% for carta in cartas %}
+            <div class="elemento-lista carta-item">
+
+                <a href="{% url 'cartas:imagen' carta.id %}" target="_blank" rel="noopener">
+                    <img class="carta-imagen" src="{% url 'cartas:imagen' carta.id %}" alt="{{ carta.titulo }}" loading="lazy">
+                </a>
+
+                <h2>{{ carta.titulo }}</h2>
+
+                {% if carta.descripcion %}
+                    <p>{{ carta.descripcion }}</p>
+                {% endif %}
+
+                <p class="texto-dorado">{{ carta.fecha_creacion|date:"d/m/Y" }}</p>
+
+                {% if perms.app_cartas.change_carta %}
+                    <a class="boton" href="{% url 'cartas:editar' carta.id %}">Editar</a>
+                {% endif %}
+
+                {% if perms.app_cartas.delete_carta %}
+                    <a class="boton" href="{% url 'cartas:eliminar' carta.id %}">Eliminar</a>
+                {% endif %}
+
+            </div>
+        {% empty %}
+            <p class="texto-vacio">Aún no hay cartas publicadas.</p>
+        {% endfor %}
+    </div>
+
+    <a class="boton" href="{% url 'usuarios:inicio' %}">Volver al inicio</a>
+
+</div>
+
+{% endblock %}
